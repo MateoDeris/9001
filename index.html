@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gabbos - productos de detailing, calidad profesional y envíos a todo el país.">
+    <title>Gabbos | Productos de Detailing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="icon" type="image/x-icon" href="./img/11068118.png">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, #1d1d1d 0%, #090909 35%, #030303 70%, #000 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(#ff2ca688 1px, transparent 1px);
+            background-size: 160px 160px;
+            opacity: .16;
+            animation: stars 12s linear infinite;
+        }
+
+        @keyframes stars {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-160px);
+            }
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 8%;
+            backdrop-filter: blur(18px);
+            background: rgba(0, 0, 0, .55);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 70px;
+            border-radius: 50%;
+        }
+
+        .logo h2 {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            margin-left: auto;
+            justify-content: flex-end;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: .35s;
+        }
+
+        nav a:hover {
+            color: #ff2ca6;
+        }
+
+        .icons {
+            display: flex;
+            gap: 18px;
+            font-size: 20px;
+            align-items: center;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .icons a {
+            color: white;
+            transition: .35s;
+        }
+
+        .icons a:hover {
+            color: #ff2ca6;
+            transform: translateY(-3px);
+        }
+
+        /* ===== HERO CON IMAGEN DE FONDO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 90px 8% 80px;
+            position: relative;
+            overflow: hidden;
+            background-image:
+                linear-gradient(90deg, rgba(3,3,3,.97) 0%, rgba(3,3,3,.93) 22%, rgba(3,3,3,.72) 42%, rgba(3,3,3,.32) 60%, rgba(3,3,3,.08) 78%),
+                linear-gradient(0deg, rgba(3,3,3,.9) 0%, rgba(3,3,3,0) 22%, rgba(3,3,3,0) 78%, rgba(3,3,3,.85) 100%),
+                url('img/hero-bg.webp');
+            background-size: cover;
+            background-position: right center;
+            background-repeat: no-repeat;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.12), transparent),
+                radial-gradient(1px 1px at 30% 65%, rgba(255,255,255,0.08), transparent),
+                radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.10), transparent),
+                radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.06), transparent),
+                radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.12), transparent),
+                radial-gradient(1.5px 1.5px at 45% 90%, rgba(255,255,255,0.08), transparent),
+                radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.05), transparent),
+                radial-gradient(1px 1px at 92% 70%, rgba(255,255,255,0.10), transparent);
+            background-size: 100% 100%;
+            pointer-events: none;
+            z-index: 1;
+            animation: particleFloat 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-30px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: -20% -10% auto auto;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 44, 166, .16), transparent 70%);
+            filter: blur(40px);
+            opacity: .8;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-glow-bottom {
+            position: absolute;
+            inset: auto auto -10% -8%;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(116, 172, 223, .14), transparent 70%);
+            filter: blur(42px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-waves {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-waves .wave {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.04;
+            background: radial-gradient(circle at center, #ff2ca6, transparent 70%);
+        }
+
+        .hero-waves .wave:nth-child(1) {
+            width: 800px;
+            height: 800px;
+            top: -200px;
+            right: -100px;
+            animation: waveFloat 18s ease-in-out infinite alternate;
+        }
+
+        .hero-waves .wave:nth-child(2) {
+            width: 600px;
+            height: 600px;
+            bottom: -150px;
+            left: -80px;
+            background: radial-gradient(circle at center, #74acdf, transparent 70%);
+            animation: waveFloat 22s ease-in-out infinite alternate-reverse;
+        }
+
+        .hero-waves .wave:nth-child(3) {
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 40%;
+            background: radial-gradient(circle at center, rgba(255, 44, 166, 0.3), transparent 70%);
+            animation: waveFloat 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(40px, -30px) scale(1.2);
+            }
+        }
+
+        .hero-content {
+            width: 1400px;
+            max-width: 100%;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+        }
+
+        .hero-text .badge-premium {
+            display: inline-block;
+            background: rgba(255, 44, 166, 0.12);
+            border: 1px solid rgba(255, 44, 166, 0.2);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ff2ca6;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.05;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #ff2ca6 0%, #ff6bc1 50%, #ff2ca6 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmerText {
+            0%,
+            100% {
+                background-position: 0% center;
+            }
+            50% {
+                background-position: 200% center;
+            }
+        }
+
+        .hero-copy {
+            margin-top: 24px;
+            font-size: 20px;
+            color: #d5d5d5;
+            line-height: 1.6;
+            max-width: 680px;
+        }
+
+        .hero-note {
+            margin-top: 16px;
+            color: #f3b7d8;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: .02em;
+        }
+
+        .hero-points {
+            margin-top: 28px;
+            display: grid;
+            gap: 14px;
+            list-style: none;
+            color: #f1f1f1;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hero-points li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-points i {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff2ca6;
+            background: rgba(255, 44, 166, .14);
+        }
+
+        .arg-flag {
+            width: 32px;
+            height: 22px;
+            border-radius: 5px;
+            display: inline-block;
+            position: relative;
+            background:
+                linear-gradient(to bottom, #74acdf 0 33%, #fff 33% 66%, #74acdf 66% 100%);
+            box-shadow: 0 0 18px rgba(116, 172, 223, .35);
+            animation: flag-spin 4s linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        .arg-flag::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #f6b40e;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes flag-spin {
+            from {
+                transform: rotateY(0deg);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .hero-buttons {
+            margin-top: 50px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .hero-buttons a {
+            padding: 18px 35px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: .35s;
+        }
+
+        .btn-primary {
+            background: #ff2ca6;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(255, 44, 166, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(255, 44, 166, .5);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, .18);
+            color: white;
+            background: rgba(255, 255, 255, .04);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff2ca6;
+            background: rgba(255, 44, 166, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Franja inferior de humo/textura para fundir el hero con la siguiente sección */
+        .hero-fade-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 220px;
+            background: linear-gradient(to bottom, transparent, rgba(3,3,3,.9) 70%, #030303 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-scroll-cue {
+            position: absolute;
+            left: 8%;
+            bottom: 46px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .55);
+            z-index: 2;
+        }
+
+        .hero-scroll-cue::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: linear-gradient(90deg, #ff2ca6, transparent);
+            animation: cuePulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes cuePulse {
+            0%, 100% { opacity: .4; width: 26px; }
+            50% { opacity: 1; width: 42px; }
+        }
+
+        /* ===== CARRUSEL MODERNO ===== */
+        .products {
+            width: 1400px;
+            max-width: 92%;
+            margin: auto;
+            padding: 100px 0;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .title p {
+            color: #bbb;
+            font-size: 18px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 46px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 32px;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+            counter-reset: product-count;
+        }
+
+        .carousel-item {
+            min-width: calc(33.333% - 21.34px);
+            flex-shrink: 0;
+            text-align: center;
+            padding: 34px 22px 30px;
+            position: relative;
+            border-radius: 26px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: transform .45s cubic-bezier(.25,.46,.45,.94), border-color .45s ease, box-shadow .45s ease, background .45s ease;
+            counter-increment: product-count;
+        }
+
+        .carousel-item::before {
+            content: "0" counter(product-count);
+            position: absolute;
+            top: 18px;
+            left: 22px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, .3);
+            transition: color .4s ease;
+        }
+
+        .carousel-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 44, 166, .35);
+            background: linear-gradient(180deg, rgba(255, 44, 166, .06), rgba(255, 255, 255, .015));
+            box-shadow: 0 24px 48px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 44, 166, .08) inset;
+        }
+
+        .carousel-item:hover::before {
+            color: #ff2ca6;
+        }
+
+        .carousel-item .image-wrap {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .carousel-item .image-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 30%;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, rgba(255, 44, 166, 0.08), transparent 70%);
+            filter: blur(30px);
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+
+        .carousel-item .image-wrap::after {
+            content: "";
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 62%;
+            height: 14px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, .45), transparent 75%);
+            filter: blur(4px);
+            z-index: 0;
+        }
+
+        .carousel-item:hover .image-wrap::before {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .carousel-item .image-wrap img {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.3));
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 1;
+        }
+
+        .carousel-item:hover .image-wrap img {
+            transform: scale(1.07) translateY(-8px);
+            filter: drop-shadow(0 20px 34px rgba(255, 44, 166, 0.18));
+        }
+
+        .carousel-item h3 {
+            margin-top: 18px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .carousel-item h3::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff2ca6, transparent);
+            transition: width 0.4s ease;
+        }
+
+        .carousel-item:hover h3::after {
+            width: 60%;
+        }
+
+        .carousel-item .product-tag {
+            display: block;
+            margin-top: 6px;
+            font-size: 14px;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            opacity: 0.85;
+        }
+
+        .carousel-btn:hover {
+            background: linear-gradient(135deg, #ff2ca6, #c91f83);
+            border-color: transparent;
+            opacity: 1;
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 10px 24px rgba(255, 44, 166, .35);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .carousel-dots .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .carousel-dots .dot.active {
+            background: #ff2ca6;
+            width: 32px;
+            border-radius: 10px;
+            box-shadow: 0 0 24px rgba(255, 44, 166, 0.3);
+        }
+
+        .carousel-dots .dot:hover {
+            background: rgba(255, 44, 166, 0.5);
+        }
+
+        .carousel-progress {
+            width: 240px;
+            max-width: 60%;
+            height: 3px;
+            margin: 18px auto 0;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .carousel-progress span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff2ca6, #74acdf);
+            border-radius: 3px;
+        }
+
+        /* ===== QUALITY ===== */
+        .quality {
+            width: 1400px;
+            max-width: 90%;
+            margin: auto;
+            padding: 110px 0;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 22px;
+        }
+
+        .quality-card {
+            --accent: 255, 44, 166;
+            min-height: 260px;
+            padding: 34px 30px;
+            border-radius: 28px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)),
+                #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, .08);
+            transition: transform .45s cubic-bezier(.25,.46,.45,.94), border-color .45s ease, box-shadow .45s ease;
+            position: relative;
+            overflow: hidden;
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .quality-card:nth-child(1),
+        .quality-card:nth-child(2) {
+            grid-column: span 3;
+            min-height: 300px;
+            padding: 42px 38px;
+        }
+
+        .quality-card:nth-child(2) { --accent: 116, 172, 223; }
+        .quality-card:nth-child(3) { --accent: 246, 180, 14; }
+        .quality-card:nth-child(4) { --accent: 116, 172, 223; }
+        .quality-card:nth-child(5) { --accent: 246, 180, 14; }
+
+        .quality-card::before {
+            content: "";
+            position: absolute;
+            inset: auto -50px -80px auto;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(var(--accent), .16);
+            filter: blur(16px);
+            transition: transform .5s ease, opacity .5s ease;
+        }
+
+        .quality-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(var(--accent), .5), transparent 45%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity .45s ease;
+            pointer-events: none;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(var(--accent), .3);
+            box-shadow: 0 26px 50px rgba(0, 0, 0, .4);
+        }
+
+        .quality-card:hover::before {
+            transform: scale(1.25) translate(-10px, -10px);
+        }
+
+        .quality-card:hover::after {
+            opacity: 1;
+        }
+
+        .quality-eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgb(var(--accent));
+            margin-bottom: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quality-icon {
+            width: 58px;
+            height: 58px;
+            margin: 18px 0 24px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(var(--accent), .14);
+            color: rgb(var(--accent));
+            font-size: 24px;
+            position: relative;
+            z-index: 1;
+            transition: transform .4s ease;
+        }
+
+        .quality-card:hover .quality-icon {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .quality-card:nth-child(1) .quality-icon,
+        .quality-card:nth-child(2) .quality-icon {
+            width: 66px;
+            height: 66px;
+            font-size: 27px;
+        }
+
+        .quality-card h3 {
+            font-size: 21px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quality-card:nth-child(1) h3,
+        .quality-card:nth-child(2) h3 {
+            font-size: 25px;
+        }
+
+        .quality-card p {
+            color: #cfcfcf;
+            line-height: 1.6;
+            font-size: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== SLOGAN ===== */
+        .slogan {
+            padding: 120px 8%;
+            text-align: center;
+        }
+
+        .slogan h2 {
+            font-size: 45px;
+            margin-bottom: 30px;
+        }
+
+        .slogan p {
+            font-size: 23px;
+            margin: 15px 0;
+            color: #ddd;
+        }
+
+        .flag-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 120px;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 60px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        footer img {
+            width: 90px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .social {
+            display: flex;
+            gap: 18px;
+            font-size: 25px;
+        }
+
+        .social a {
+            color: white;
+            transition: .35s;
+        }
+
+        .social a:hover {
+            color: #ff2ca6;
+            transform: translateY(-5px);
+        }
+
+        footer p {
+            margin-top: 10px;
+            color: #aaa;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .float-wa {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 14px 30px rgba(18, 140, 126, .35);
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .float-wa:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1100px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav ul {
+                gap: 24px;
+            }
+
+            .hero {
+                justify-content: center;
+                background-position: 65% center;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .hero-copy {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-points li {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-scroll-cue {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .carousel-item {
+                min-width: calc(50% - 16px);
+            }
+
+            .quality-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quality-card,
+            .quality-card:nth-child(1),
+            .quality-card:nth-child(2) {
+                grid-column: span 1;
+                min-height: 240px;
+                padding: 30px 26px;
+            }
+
+            .hero-waves .wave {
+                display: none;
+            }
+        }
+
+        @media(max-width:760px) {
+            nav {
+                position: sticky;
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 6%;
+            }
+
+            .logo {
+                margin-right: auto;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px 22px;
+            }
+
+            .icons {
+                display: none;
+            }
+
+            .hero {
+                min-height: 100vh;
+                height: auto;
+                padding: 210px 6% 90px;
+                background-position: 70% center;
+                background-image:
+                    linear-gradient(180deg, rgba(3,3,3,.75) 0%, rgba(3,3,3,.55) 30%, rgba(3,3,3,.85) 75%, #030303 100%),
+                    url('img/hero-bg.webp');
+            }
+
+            .hero h1 {
+                font-size: 38px;
+                line-height: 1.15;
+            }
+
+            .hero-copy {
+                font-size: 18px;
+            }
+
+            .hero-points {
+                font-size: 16px;
+            }
+
+            .hero-points li {
+                align-items: flex-start;
+            }
+
+            .hero-scroll-cue {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .products {
+                max-width: 92%;
+                padding: 60px 0;
+            }
+
+            .title {
+                margin-bottom: 40px;
+            }
+
+            .title h2,
+            .slogan h2 {
+                font-size: 32px;
+            }
+
+            .carousel-wrapper {
+                padding: 20px 6px;
+            }
+
+            .carousel-item {
+                min-width: calc(100% - 0px);
+                padding: 30px 18px 26px;
+            }
+
+            .carousel-item .image-wrap img {
+                max-height: 180px;
+                max-width: 200px;
+            }
+
+            .carousel-item h3 {
+                font-size: 20px;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                opacity: 0.85;
+            }
+
+            .carousel-btn.prev {
+                left: 0px;
+            }
+
+            .carousel-btn.next {
+                right: 0px;
+            }
+
+            .quality-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quality-card,
+            .quality-card:nth-child(1),
+            .quality-card:nth-child(2) {
+                grid-column: span 1;
+                min-height: auto;
+                padding: 28px 24px;
+            }
+
+            .slogan {
+                padding: 80px 6%;
+            }
+
+            .slogan p {
+                font-size: 18px;
+            }
+
+            footer {
+                margin-top: 60px;
+                gap: 35px;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .social {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-waves .wave {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===== NAVEGACIÓN ===== -->
+    <nav>
+        <a href="#inicio" class="logo" aria-label="Volver al inicio">
+            <img src="img/download.jpg" alt="Gabbos Logo">
+            <h2>GABBOS</h2>
+        </a>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="icons">
+            <a href="https://www.instagram.com/gabbos.ok_/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Gabbos"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@gabbos.store" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Gabbos"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO CON IMAGEN INTEGRADA ===== -->
+    <section class="hero" id="inicio">
+
+        <div class="hero-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+
+        <div class="hero-glow-bottom"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+                <div class="badge-premium">✦ Productos de Detailing</div>
+                <h1>PRODUCTOS DE <span>DETAILING</span><br>HECHOS POR EXPERTOS.</h1>
+                <p class="hero-copy">
+                    Fórmulas premium para lavar, proteger y realzar tu auto con resultados profesionales desde la primera aplicación.
+                </p>
+                <p class="hero-note">Hacemos envíos a todo el país y trabajamos con revendedores que buscan calidad y confianza.</p>
+                <ul class="hero-points">
+                    <li>
+                        <i class="fa-solid fa-flask"></i>
+                        Productos desarrollados para fanáticos del detailing
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Brillo, protección y terminación sin vueltas
+                    </li>
+                    <li>
+                        <span class="arg-flag" aria-label="Bandera argentina"></span>
+                        Ventas por mayor y menor en todo el país
+                    </li>
+                </ul>
+                <div class="hero-buttons">
+                    <a href="https://www.whatsapp.com/catalog/5491134249947/?app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Ver catálogo
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=541134249947&text=Hola!%20C%C3%B3mo%20est%C3%A1s%3F%F0%9F%98%8A%20Quiero%20info%20sobre%E2%80%A6(escrib%C3%AD%20ac%C3%AD%20tus%20consultas)%20" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        Mayorista / Revendedor
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-scroll-cue">Descubrí los productos</div>
+        <div class="hero-fade-bottom"></div>
+    </section>
+
+    <!-- ===== CARRUSEL ===== -->
+    <section class="products" id="productos">
+        <div class="title">
+            <h2>⭐ Nuestros Productos ⭐</h2>
+            <p>Calidad profesional para los verdaderos fanáticos del detailing.</p>
+        </div>
+
+        <div class="carousel-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/shampoo1.webp" alt="Shampoo Premium">
+                    </div>
+                    <h3>Shampoo Premium</h3>
+                    <span class="product-tag">Limpieza profesional</span>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/combo.webp" alt="Combo Completo">
+                    </div>
+                    <h3>Combo Completo</h3>
+                    <span class="product-tag">Kit de detailing</span>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/shampoo2.webp" alt="Shampoo Cerámico">
+                    </div>
+                    <h3>Shampoo Cerámico</h3>
+                    <span class="product-tag">Protección avanzada</span>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/shampoo3.webp" alt="Shampoo Snow">
+                    </div>
+                    <h3>Shampoo Snow</h3>
+                    <span class="product-tag">Efecto nieve</span>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/cera1.webp" alt="Cera Premium">
+                    </div>
+                    <h3>Cera Premium</h3>
+                    <span class="product-tag">Brillo profundo</span>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="image-wrap">
+                        <img src="img/cera2.webp" alt="Cera Líquida">
+                    </div>
+                    <h3>Cera Líquida</h3>
+                    <span class="product-tag">Fácil aplicación</span>
+                </div>
+
+            </div>
+
+            <button class="carousel-btn prev" id="prevBtn" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn next" id="nextBtn" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-progress"><span id="progressBar"></span></div>
+
+    </section>
+
+    <!-- ===== QUALITY ===== -->
+    <section class="quality" id="mayoristas">
+        <div class="title">
+            <h2>Calidad que se nota en cada detalle</h2>
+            <p>Productos pensados para cuidar tu auto, lograr brillo real y dejar una experiencia completa por dentro y por fuera.</p>
+        </div>
+
+        <div class="quality-grid">
+            <div class="quality-card">
+                <span class="quality-eyebrow">Kits</span>
+                <div class="quality-icon">
+                    <i class="fa-solid fa-bucket"></i>
+                </div>
+                <h3>Kits de lavado completo</h3>
+                <p>Combos listos para usar con balde, shampoo y accesorios seleccionados para un lavado práctico y profesional.</p>
+            </div>
+            <div class="quality-card">
+                <span class="quality-eyebrow">Limpieza</span>
+                <div class="quality-icon">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <h3>Shampoo pH neutro</h3>
+                <p>Limpieza efectiva y segura, ideal para cuidar la pintura sin agredir ceras, selladores ni tratamientos previos.</p>
+            </div>
+            <div class="quality-card">
+                <span class="quality-eyebrow">Protección</span>
+                <div class="quality-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3>Cera con carnauba</h3>
+                <p>Brillo profundo, protección y una terminación premium para realzar cada superficie del vehículo.</p>
+            </div>
+            <div class="quality-card">
+                <span class="quality-eyebrow">Aromas</span>
+                <div class="quality-icon">
+                    <i class="fa-solid fa-spray-can-sparkles"></i>
+                </div>
+                <h3>Perfumes para interior</h3>
+                <p>Aromas duraderos que renuevan el interior del auto y dejan una sensación limpia, fresca y agradable.</p>
+            </div>
+            <div class="quality-card">
+                <span class="quality-eyebrow">Premium</span>
+                <div class="quality-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <h3>Primera línea</h3>
+                <p>Fórmulas elegidas por su rendimiento, excelente calidad y resultados visibles desde la primera aplicación.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SLOGAN ===== -->
+    <section class="slogan">
+        <h2>GABBOS</h2>
+        <p>Productos hechos por expertos para cuidar cada detalle.</p>
+        <p>Brillo, protección y calidad profesional sin vueltas.</p>
+        <p class="flag-line">
+            <span class="arg-flag" aria-label="Bandera argentina"></span>
+            Ventas por mayor y menor en todo el país.
+        </p>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contacto">
+        <div>
+            <img src="img/download.jpg" alt="Gabbos Logo">
+            <p>© 2026 Gabbos.</p>
+            <p>Todos los derechos reservados.</p>
+        </div>
+        <div class="social">
+            <a href="https://www.instagram.com/gabbos.ok_/?hl=es" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@gabbos.store" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://www.whatsapp.com/catalog/5491134249947/?app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp catálogo"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://www.whatsapp.com/catalog/5491134249947/?app_absent=0&utm_source=ig" target="_blank" rel="noopener noreferrer" class="float-wa" aria-label="WhatsApp catálogo">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ===== CARRUSEL AUTOMÁTICO =====
+        const track = document.getElementById('carouselTrack');
+        const items = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        const progressBar = document.getElementById('progressBar');
+
+        let currentIndex = 0;
+        let slidesPerView = 3;
+        let totalSlides = items.length;
+        let autoplayInterval;
+
+        function getSlidesPerView() {
+            if (window.innerWidth <= 760) return 1;
+            if (window.innerWidth <= 1100) return 2;
+            return 3;
+        }
+
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            const totalDots = Math.ceil(totalSlides / slidesPerView);
+            for (let i = 0; i < totalDots; i++) {
+                const dot = document.createElement('button');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            const dots = dotsContainer.querySelectorAll('.dot');
+            const totalDots = Math.ceil(totalSlides / slidesPerView);
+            const activeDot = Math.floor(currentIndex / slidesPerView);
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === activeDot);
+            });
+        }
+
+        function goToSlide(index) {
+            const maxIndex = Math.ceil(totalSlides / slidesPerView) - 1;
+            if (index < 0) index = maxIndex;
+            if (index > maxIndex) index = 0;
+
+            const itemWidth = items[0].offsetWidth + 32;
+            const offset = index * slidesPerView * itemWidth;
+            track.style.transform = `translateX(-${offset}px)`;
+            currentIndex = index * slidesPerView;
+            updateDots();
+        }
+
+        function nextSlide() {
+            const maxIndex = Math.ceil(totalSlides / slidesPerView) - 1;
+            const currentDot = Math.floor(currentIndex / slidesPerView);
+            const nextDot = (currentDot + 1) % (maxIndex + 1);
+            goToSlide(nextDot);
+        }
+
+        function prevSlide() {
+            const maxIndex = Math.ceil(totalSlides / slidesPerView) - 1;
+            const currentDot = Math.floor(currentIndex / slidesPerView);
+            const prevDot = (currentDot - 1 + maxIndex + 1) % (maxIndex + 1);
+            goToSlide(prevDot);
+        }
+
+        function playProgress() {
+            if (!progressBar) return;
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+            void progressBar.offsetWidth;
+            progressBar.style.transition = 'width 4000ms linear';
+            progressBar.style.width = '100%';
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            playProgress();
+            autoplayInterval = setInterval(() => {
+                nextSlide();
+                playProgress();
+            }, 4000);
+        }
+
+        function stopAutoplay() {
+            clearInterval(autoplayInterval);
+            if (progressBar) {
+                progressBar.style.transition = 'none';
+                progressBar.style.width = '0%';
+            }
+        }
+
+        function initCarousel() {
+            slidesPerView = getSlidesPerView();
+            createDots();
+            goToSlide(0);
+            startAutoplay();
+        }
+
+        nextBtn.addEventListener('click', () => {
+            stopAutoplay();
+            nextSlide();
+            setTimeout(startAutoplay, 5000);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            stopAutoplay();
+            prevSlide();
+            setTimeout(startAutoplay, 5000);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                stopAutoplay();
+                nextSlide();
+                setTimeout(startAutoplay, 5000);
+            }
+            if (e.key === 'ArrowLeft') {
+                stopAutoplay();
+                prevSlide();
+                setTimeout(startAutoplay, 5000);
+            }
+        });
+
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        carouselWrapper.addEventListener('mouseenter', stopAutoplay);
+        carouselWrapper.addEventListener('mouseleave', startAutoplay);
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const newSlidesPerView = getSlidesPerView();
+                if (newSlidesPerView !== slidesPerView) {
+                    slidesPerView = newSlidesPerView;
+                    createDots();
+                    goToSlide(0);
+                } else {
+                    const itemWidth = items[0].offsetWidth + 32;
+                    const currentDot = Math.floor(currentIndex / slidesPerView);
+                    const offset = currentDot * slidesPerView * itemWidth;
+                    track.style.transform = `translateX(-${offset}px)`;
+                }
+            }, 200);
+        });
+
+        initCarousel();
+
+        console.log("GABBOS 2026 - Hero con imagen integrada");
+    </script>
+
+</body>
+
+</html>
